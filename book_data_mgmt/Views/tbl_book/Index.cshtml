@@ -1,0 +1,70 @@
+﻿@model IEnumerable<book_data_mgmt.Models.tbl_book>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.book_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.book_pub_date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ISBN_No)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.price)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tbl_author.author_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tbl_bookType.booktype_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tbl_publisher.pub_name)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.book_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.book_pub_date)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ISBN_No)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.price)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tbl_author.author_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tbl_bookType.booktype_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tbl_publisher.pub_name)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.book_id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.book_id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.book_id })
+        </td>
+    </tr>
+}
+
+</table>

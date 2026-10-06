@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="db_bookModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbl_author">
+          <Key>
+            <PropertyRef Name="author_id" />
+          </Key>
+          <Property Name="author_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="author_name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="author_email" Type="varchar" MaxLength="150" />
+          <Property Name="booktype_id" Type="int" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="password" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbl_book">
+          <Key>
+            <PropertyRef Name="book_id" />
+          </Key>
+          <Property Name="book_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="book_name" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="booktype_id" Type="int" />
+          <Property Name="author_id" Type="int" />
+          <Property Name="pub_id" Type="int" />
+          <Property Name="book_pub_date" Type="date" />
+          <Property Name="ISBN_No" Type="varchar" MaxLength="50" />
+          <Property Name="price" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="tbl_bookType">
+          <Key>
+            <PropertyRef Name="booktype_id" />
+          </Key>
+          <Property Name="booktype_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="booktype_name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_publisher">
+          <Key>
+            <PropertyRef Name="pub_id" />
+          </Key>
+          <Property Name="pub_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="pub_name" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="pub_email" Type="varchar" MaxLength="150" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK_book_author">
+          <End Role="tbl_author" Type="Self.tbl_author" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_author">
+              <PropertyRef Name="author_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="author_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_book_bookType">
+          <End Role="tbl_bookType" Type="Self.tbl_bookType" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_bookType">
+              <PropertyRef Name="booktype_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="booktype_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_book_publisher">
+          <End Role="tbl_publisher" Type="Self.tbl_publisher" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_publisher">
+              <PropertyRef Name="pub_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="pub_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="db_bookModelStoreContainer">
+          <EntitySet Name="tbl_author" EntityType="Self.tbl_author" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_book" EntityType="Self.tbl_book" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_bookType" EntityType="Self.tbl_bookType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_publisher" EntityType="Self.tbl_publisher" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_book_author" Association="Self.FK_book_author">
+            <End Role="tbl_author" EntitySet="tbl_author" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+          <AssociationSet Name="FK_book_bookType" Association="Self.FK_book_bookType">
+            <End Role="tbl_bookType" EntitySet="tbl_bookType" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+          <AssociationSet Name="FK_book_publisher" Association="Self.FK_book_publisher">
+            <End Role="tbl_publisher" EntitySet="tbl_publisher" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="db_bookModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbl_author">
+          <Key>
+            <PropertyRef Name="author_id" />
+          </Key>
+          <Property Name="author_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="author_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="author_email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="booktype_id" Type="Int32" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tbl_bookType" Relationship="Self.FK_author_bookType" FromRole="tbl_author" ToRole="tbl_bookType" />
+          <NavigationProperty Name="tbl_book" Relationship="Self.FK_book_author" FromRole="tbl_author" ToRole="tbl_book" />
+          <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="tbl_book">
+          <Key>
+            <PropertyRef Name="book_id" />
+          </Key>
+          <Property Name="book_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="book_name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="booktype_id" Type="Int32" />
+          <Property Name="author_id" Type="Int32" />
+          <Property Name="pub_id" Type="Int32" />
+          <Property Name="book_pub_date" Type="DateTime" Precision="0" />
+          <Property Name="ISBN_No" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="price" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="tbl_author" Relationship="Self.FK_book_author" FromRole="tbl_book" ToRole="tbl_author" />
+          <NavigationProperty Name="tbl_bookType" Relationship="Self.FK_book_bookType" FromRole="tbl_book" ToRole="tbl_bookType" />
+          <NavigationProperty Name="tbl_publisher" Relationship="Self.FK_book_publisher" FromRole="tbl_book" ToRole="tbl_publisher" />
+        </EntityType>
+        <EntityType Name="tbl_bookType">
+          <Key>
+            <PropertyRef Name="booktype_id" />
+          </Key>
+          <Property Name="booktype_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="booktype_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="tbl_author" Relationship="Self.FK_author_bookType" FromRole="tbl_bookType" ToRole="tbl_author" />
+          <NavigationProperty Name="tbl_book" Relationship="Self.FK_book_bookType" FromRole="tbl_bookType" ToRole="tbl_book" />
+        </EntityType>
+        <EntityType Name="tbl_publisher">
+          <Key>
+            <PropertyRef Name="pub_id" />
+          </Key>
+          <Property Name="pub_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="pub_name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="pub_email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tbl_book" Relationship="Self.FK_book_publisher" FromRole="tbl_publisher" ToRole="tbl_book" />
+        </EntityType>
+        <Association Name="FK_author_bookType">
+          <End Role="tbl_bookType" Type="Self.tbl_bookType" Multiplicity="0..1" />
+          <End Role="tbl_author" Type="Self.tbl_author" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_bookType">
+              <PropertyRef Name="booktype_id" />
+            </Principal>
+            <Dependent Role="tbl_author">
+              <PropertyRef Name="booktype_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_book_author">
+          <End Role="tbl_author" Type="Self.tbl_author" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_author">
+              <PropertyRef Name="author_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="author_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_book_bookType">
+          <End Role="tbl_bookType" Type="Self.tbl_bookType" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_bookType">
+              <PropertyRef Name="booktype_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="booktype_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_book_publisher">
+          <End Role="tbl_publisher" Type="Self.tbl_publisher" Multiplicity="0..1" />
+          <End Role="tbl_book" Type="Self.tbl_book" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_publisher">
+              <PropertyRef Name="pub_id" />
+            </Principal>
+            <Dependent Role="tbl_book">
+              <PropertyRef Name="pub_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="db_bookEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbl_author" EntityType="Self.tbl_author" />
+          <EntitySet Name="tbl_book" EntityType="Self.tbl_book" />
+          <EntitySet Name="tbl_bookType" EntityType="Self.tbl_bookType" />
+          <EntitySet Name="tbl_publisher" EntityType="Self.tbl_publisher" />
+          <AssociationSet Name="FK_author_bookType" Association="Self.FK_author_bookType">
+            <End Role="tbl_bookType" EntitySet="tbl_bookType" />
+            <End Role="tbl_author" EntitySet="tbl_author" />
+          </AssociationSet>
+          <AssociationSet Name="FK_book_author" Association="Self.FK_book_author">
+            <End Role="tbl_author" EntitySet="tbl_author" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+          <AssociationSet Name="FK_book_bookType" Association="Self.FK_book_bookType">
+            <End Role="tbl_bookType" EntitySet="tbl_bookType" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+          <AssociationSet Name="FK_book_publisher" Association="Self.FK_book_publisher">
+            <End Role="tbl_publisher" EntitySet="tbl_publisher" />
+            <End Role="tbl_book" EntitySet="tbl_book" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="db_bookModelStoreContainer" CdmEntityContainer="db_bookEntities">
+          <EntitySetMapping Name="tbl_author">
+            <EntityTypeMapping TypeName="db_bookModel.tbl_author">
+              <MappingFragment StoreEntitySet="tbl_author">
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="author_id" ColumnName="author_id" />
+                <ScalarProperty Name="author_name" ColumnName="author_name" />
+                <ScalarProperty Name="author_email" ColumnName="author_email" />
+                <ScalarProperty Name="booktype_id" ColumnName="booktype_id" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_book">
+            <EntityTypeMapping TypeName="db_bookModel.tbl_book">
+              <MappingFragment StoreEntitySet="tbl_book">
+                <ScalarProperty Name="book_id" ColumnName="book_id" />
+                <ScalarProperty Name="book_name" ColumnName="book_name" />
+                <ScalarProperty Name="booktype_id" ColumnName="booktype_id" />
+                <ScalarProperty Name="author_id" ColumnName="author_id" />
+                <ScalarProperty Name="pub_id" ColumnName="pub_id" />
+                <ScalarProperty Name="book_pub_date" ColumnName="book_pub_date" />
+                <ScalarProperty Name="ISBN_No" ColumnName="ISBN_No" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_bookType">
+            <EntityTypeMapping TypeName="db_bookModel.tbl_bookType">
+              <MappingFragment StoreEntitySet="tbl_bookType">
+                <ScalarProperty Name="booktype_id" ColumnName="booktype_id" />
+                <ScalarProperty Name="booktype_name" ColumnName="booktype_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_publisher">
+            <EntityTypeMapping TypeName="db_bookModel.tbl_publisher">
+              <MappingFragment StoreEntitySet="tbl_publisher">
+                <ScalarProperty Name="pub_id" ColumnName="pub_id" />
+                <ScalarProperty Name="pub_name" ColumnName="pub_name" />
+                <ScalarProperty Name="pub_email" ColumnName="pub_email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

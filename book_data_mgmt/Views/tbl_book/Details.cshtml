@@ -1,0 +1,52 @@
+﻿@model book_data_mgmt.Models.tbl_book
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Book Name</th>
+        <td>@Html.DisplayFor(model => model.book_name)</td>
+    </tr>
+
+    <tr>
+        <th>Publish Date</th>
+        <td>@Html.DisplayFor(model => model.book_pub_date)</td>
+    </tr>
+
+    <tr>
+        <th>ISBN NO</th>
+        <td>@Html.DisplayFor(model => model.ISBN_No)</td>
+    </tr>
+
+    <tr>
+        <th>Price</th>
+        <td>@Html.DisplayFor(model => model.price)</td>
+    </tr>
+
+    <tr>
+        <th>Author Name</th>
+        <td>@Html.DisplayFor(model => model.tbl_author.author_name)</td>
+    </tr>
+
+    <tr>
+        <th>Book Type</th>
+        <td>@Html.DisplayFor(model => model.tbl_bookType.booktype_name)</td>
+    </tr>
+
+    <tr>
+        <th>Publisher</th>
+        <td>@Html.DisplayFor(model => model.tbl_publisher.pub_name)</td>
+    </tr>
+
+</table>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.book_id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
